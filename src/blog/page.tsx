@@ -14,21 +14,25 @@ interface Post {
 export const Blog = () => {
   const [posts, setPosts] = useState<Post[]>([]);
   const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const fetchPosts = async () => {
       setLoading(true);
+      setError("");
       try {
-        const response = await fetch("http://localhost:3000/api/post");
+        const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:3000";
+        const response = await fetch(`${apiUrl}/api/post`);
         const result = await response.json();
         const data: Post[] = result.data;
         const message: string = result.message;
         setMessage(message);
         setPosts(data);
-        setLoading(false);
       } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : "Error fetching posts";
         console.error("Error fetching posts:", error);
+        setError(errorMessage);
       } finally {
         setLoading(false);
       }
@@ -46,6 +50,7 @@ export const Blog = () => {
       <Header />
       <div>
         {message && <p>{message}</p>}
+        {error && <p style={{ color: "red" }}>{error}</p>}
         {posts.map((post) => {
           return (
             <div key={post.id}>
