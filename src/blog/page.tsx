@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
+const apiUrl = import.meta.env.VITE_API_URL;
 
 // Define the structure of a blog post object
 interface Post {
@@ -28,7 +29,7 @@ export const Blog = () => {
       setError("");
       try {
         // Fetch posts from API - use environment variable for API URL or fallback to localhost
-        const apiUrl = import.meta.env.VITE_API_URL || "http://;
+
         const response = await fetch(`${apiUrl}/api/post`);
         const result = await response.json();
         console.log("API Response:", result);
