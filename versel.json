@@ -1,8 +1,8 @@
 {
   "rewrites": [
     {
-      "source": "/blog",
-      "destination": "/blog/page"
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
